@@ -43,7 +43,7 @@ apply:
   environment:
     name: development
   script:
-    - terraform apply -input=false -lock=false tfplan
+    - TF_HTTP_PASSWORD=${CI_JOB_TOKEN} terraform apply -input=false tfplan
   dependencies:
     - plan
   # Secure Ops: Requires an actual click inside GitLab UI so you don't accidentally spin up infra on every code push
