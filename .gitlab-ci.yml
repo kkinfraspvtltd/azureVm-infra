@@ -4,9 +4,12 @@ image:
     - '/usr/bin/env'
     - 'PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'
 
-# Define global variables for GitLab's managed secure Terraform state backend
 variables:
   TF_ADDRESS: "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/terraform/state/dev-azure-vm"
+  TF_HTTP_USERNAME: "gitlab-ci-token"
+  TF_HTTP_PASSWORD: "${CI_JOB_TOKEN}"
+  TF_HTTP_LOCK_METHOD: "POST"
+  TF_HTTP_UNLOCK_METHOD: "DELETE"
 
 cache:
   key: dev-terraform-cache
@@ -17,10 +20,9 @@ stages:
   - validate
   - plan
   - deploy
-  
+
 before_script:
-  # Added -reconfigure at the very end to force resetting the backend state mapping safely
-  - terraform init -backend-config="address=${TF_ADDRESS}" -backend-config="lock_address=${TF_ADDRESS}/lock" -backend-config="unlock_address=${TF_ADDRESS}/lock" -backend-config="username=gitlab-ci-token" -backend-config="password=${CI_JOB_TOKEN}" -backend-config="lock_method=POST" -backend-config="unlock_method=DELETE" -backend-config="retry_wait_min=5" -reconfigure
+  - terraform init -backend-config="address=${TF_ADDRESS}" -backend-config="lock_address=${TF_ADDRESS}/lock" -backend-config="unlock_address=${TF_ADDRESS}/lock" -reconfigure
 
 validate:
   stage: validate
@@ -30,7 +32,6 @@ validate:
 plan:
   stage: plan
   script:
-    # We pass the SSH key safely using a variable block
     - terraform plan -var="ssh_public_key=${SSH_PUBLIC_KEY}" -out=tfplan
   artifacts:
     name: "plan"
@@ -43,10 +44,9 @@ apply:
   environment:
     name: development
   script:
-    - TF_HTTP_PASSWORD=${CI_JOB_TOKEN} terraform apply -input=false tfplan
+    - terraform apply -input=false tfplan
   dependencies:
     - plan
-  # Secure Ops: Requires an actual click inside GitLab UI so you don't accidentally spin up infra on every code push
   when: manual 
   only:
     - main
