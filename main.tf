@@ -70,8 +70,8 @@ resource "azurerm_network_security_group" "nsg" {
 resource "azurerm_public_ip" "public_ip" {
   name                = "dev-vm-ip"
   location            = azurerm_resource_group.rg.location
-  resource_group_name = azurerm_resource_group.rg.name
-  allocation_method   = "Dynamic"
+  resource_group_name = azurerm_resource_group.rg.nameallocation_method   = "Static"
+  sku                 = "Standard"
 }
 
 # 5. Network Interface Card (1 NIC as requested)
