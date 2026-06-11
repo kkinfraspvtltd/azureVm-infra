@@ -108,8 +108,8 @@ resource "azurerm_windows_virtual_machine" "vm" {
 
   os_disk {
     caching              = "ReadWrite"
-    storage_account_type = "Premium_LRS" # 64 GB Premium SSD configuration
-    disk_size_gb         = 64
+    storage_account_type = "Premium_LRS"
+    disk_size_gb         = 127
   }
 
   source_image_reference {
