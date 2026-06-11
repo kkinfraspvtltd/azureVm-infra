@@ -1,4 +1,4 @@
-variable "ssh_public_key" {
+variable "windows_admin_password" {
   type        = string
-  description = "Public SSH key inserted dynamically from GitLab secrets for VM access"
+  sensitive   = true
 }

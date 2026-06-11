@@ -32,7 +32,7 @@ validate:
 plan:
   stage: plan
   script:
-    - terraform plan -var="ssh_public_key=${SSH_PUBLIC_KEY}" -out=tfplan
+    - terraform plan -var="windows_admin_password=${WIN_PASSWORD}" -out=tfplan
   artifacts:
     name: "plan"
     paths:
@@ -47,6 +47,6 @@ apply:
     - terraform apply -input=false tfplan
   dependencies:
     - plan
-  when: manual 
+  when: manual
   only:
     - main

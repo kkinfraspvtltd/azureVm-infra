@@ -1,4 +1,4 @@
-output "vm_public_ip" {
+output "connect_via_windows_rdp" {
   value       = azurerm_public_ip.public_ip.ip_address
-  description = "Connect to your development machine using this IP"
+  description = "Target Public IP Address for Remote Desktop Connection"
 }
