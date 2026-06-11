@@ -16,7 +16,7 @@ provider "azurerm" {
 # 1. Resource Group
 resource "azurerm_resource_group" "rg" {
   name     = "dev-environment-rg"
-  location = "eastus"
+  location = "eastus2"
 }
 
 # 2. Secure Isolated Virtual Network
